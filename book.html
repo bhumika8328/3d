@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>eBooks Website</title>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:#f2f2f2;
+}
+
+.header{
+    background:white;
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:35px;
+    color:#0066cc;
+    font-weight:bold;
+}
+
+.search input{
+    width:400px;
+    padding:10px;
+}
+
+.search button{
+    padding:10px;
+    background:#0066cc;
+    color:white;
+    border:none;
+}
+
+.container{
+    display:flex;
+}
+
+.sidebar{
+    width:25%;
+    background:white;
+    padding:20px;
+}
+
+.sidebar ul{
+    list-style:none;
+    padding:0;
+}
+
+.sidebar li{
+    padding:8px;
+}
+
+.main{
+    width:75%;
+    padding:20px;
+}
+
+.books{
+    display:flex;
+    gap:20px;
+}
+
+.book{
+    background:white;
+    padding:10px;
+    text-align:center;
+}
+
+.book img{
+    width:120px;
+    height:180px;
+}
+
+.banner{
+    background:#4da6ff;
+    color:white;
+    text-align:center;
+    padding:50px;
+    margin-top:20px;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<div class="logo">eBooks.com</div>
+
+<div class="search">
+<input type="text" placeholder="Search by title, author">
+<button>GO</button>
+</div>
+
+</div>
+
+<div class="container">
+
+<div class="sidebar">
+<h3>Popular Subjects</h3>
+
+<ul>
+<li>Business</li>
+<li>History</li>
+<li>Computers</li>
+<li>Science</li>
+<li>Health</li>
+<li>Technology</li>
+</ul>
+
+</div>
+
+<div class="main">
+
+<h2>Featured Books</h2>
+
+<div class="books">
+
+<div class="book">
+<img src="https://via.placeholder.com/120x180">
+<p>Book 1</p>
+</div>
+
+<div class="book">
+<img src="https://via.placeholder.com/120x180">
+<p>Book 2</p>
+</div>
+
+<div class="book">
+<img src="https://via.placeholder.com/120x180">
+<p>Book 3</p>
+</div>
+
+<div class="book">
+<img src="https://via.placeholder.com/120x180">
+<p>Book 4</p>
+</div>
+
+</div>
+
+<div class="banner">
+<h1>BIG SKY</h1>
+<p>Featured Book Banner</p>
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

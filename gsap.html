@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .box{
+            width:100px;
+            height:100px;
+            background: aqua;
+            transition: 1s;
+        }
+        .move{
+            transform: translateY(300px) rotate(360deg) scale(1.5);
+        }
+    </style>
+</head>
+<script>
+    function move(){
+        document.querySelector(".box").classList.toggle('move');
+    }
+</script>
+<body>
+    <button onclick="move()">clickme</button>
+    <div class="box"></div>
+    
+</body>
+</html>

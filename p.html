@@ -1,0 +1,463 @@
+
+import { createFileRoute } from "@tanstack/react-router";
+// No head() here: the home route inherits title/description/og/twitter from
+// __root.tsx, and ships no og:image so serve-time hosting can inject the
+// project's social preview (explicit og:image or latest screenshot).
+import {
+  ArrowRight,
+  Github,
+  Linkedin,
+  Mail,
+  Code2,
+  Coffee,
+  GraduationCap,
+  Sparkles,
+  ExternalLink,
+  FolderGit2,
+} from "lucide-react";
+export const Route = createFileRoute("/")({
+  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Bhumika — CS Engineering Student & Developer" },
+      {
+        name: "description",
+        content:
+          "Portfolio of Bhumika, a Computer Science Engineering student building projects with Python, Java, C and web technologies.",
+      },
+      { property: "og:title", content: "Bhumika — CS Engineering Student" },
+      {
+        property: "og:description",
+        content: "Learning, building projects, and exploring technology.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap",
+      },
+    ],
+  }),
+  component: Portfolio,
+});
+// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+function Index() {
+  return (
+    <div
+      className="flex min-h-screen items-center justify-center"
+      style={{ backgroundColor: "#fcfbf8" }}
+const skills = [
+  { name: "C", icon: "©" },
+  { name: "Java", icon: "☕" },
+  { name: "Python", icon: "🐍" },
+  { name: "SQL", icon: "🗄️" },
+  { name: "DSA", icon: "🧩" },
+  { name: "Operating Systems", icon: "⚙️" },
+  { name: "HTML", icon: "🌐" },
+  { name: "CSS", icon: "🎨" },
+  { name: "JavaScript", icon: "⚡" },
+  { name: "Git", icon: "🔀" },
+  { name: "GitHub", icon: "🐙" },
+];
+const projects = [
+  {
+    title: "Personal Portfolio Website",
+    description:
+      "A responsive portfolio built with modern web technologies, showcasing my journey, skills and projects.",
+    tags: ["React", "CSS", "Design"],
+    accent: "from-violet-500/20 to-fuchsia-500/20",
+  },
+  {
+    title: "CSS Animation Project",
+    description:
+      "Creative experiments with keyframes, transitions, and micro-interactions to bring interfaces to life.",
+    tags: ["HTML", "CSS", "Animation"],
+    accent: "from-sky-500/20 to-cyan-400/20",
+  },
+  {
+    title: "Python Mini Project",
+    description:
+      "A small utility built in Python exploring file handling, logic building, and clean code patterns.",
+    tags: ["Python", "Scripting"],
+    accent: "from-amber-400/20 to-orange-500/20",
+  },
+  {
+    title: "Future Projects",
+    description:
+      "More coming soon — full-stack apps, DSA visualizers, and experiments with AI and databases.",
+    tags: ["Coming Soon"],
+    accent: "from-emerald-400/20 to-teal-500/20",
+  },
+];
+function Portfolio() {
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <Nav />
+      <Hero />
+      <About />
+      <Skills />
+      <Projects />
+      <Education />
+      <Contact />
+      <Footer />
+    </div>
+  );
+}
+function Nav() {
+  const links = [
+    { href: "#about", label: "About" },
+    { href: "#skills", label: "Skills" },
+    { href: "#projects", label: "Projects" },
+    { href: "#education", label: "Education" },
+    { href: "#contact", label: "Contact" },
+  ];
+  return (
+    <header className="sticky top-0 z-50 border-b border-border/40 bg-background/70 backdrop-blur-xl">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <a href="#top" className="flex items-center gap-2 font-display text-xl font-semibold">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-hero text-primary-foreground shadow-soft">
+            B
+          </span>
+          <span className="hidden sm:inline">Bhumika</span>
+        </a>
+        <ul className="hidden items-center gap-8 md:flex">
+          {links.map((l) => (
+            <li key={l.href}>
+              <a
+                href={l.href}
+                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a
+          href="#contact"
+          className="inline-flex items-center gap-1.5 rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition-transform hover:scale-105"
+        >
+          Let's talk <ArrowRight className="h-3.5 w-3.5" />
+        </a>
+      </nav>
+    </header>
+  );
+}
+function Hero() {
+  return (
+    <section id="top" className="relative overflow-hidden bg-gradient-soft">
+      <div className="pointer-events-none absolute inset-0 -z-10">
+        <div className="animate-blob absolute -left-20 top-20 h-80 w-80 rounded-full bg-primary/20 blur-3xl" />
+        <div className="animate-blob absolute right-0 top-40 h-96 w-96 rounded-full bg-primary-glow/25 blur-3xl [animation-delay:-6s]" />
+      </div>
+      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:py-32 lg:grid-cols-[1fr_auto] lg:items-center">
+        <div className="animate-fade-up">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-4 py-1.5 text-xs font-medium text-muted-foreground shadow-soft backdrop-blur">
+            <Sparkles className="h-3.5 w-3.5 text-primary" />
+            Available for internships & collaborations
+          </div>
+          <h1 className="font-display text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl">
+            Hi, I'm <span className="text-gradient">Bhumika</span>
+            <br />
+            <span className="text-foreground/80">crafting code &amp; curiosity.</span>
+          </h1>
+          <p className="mt-5 max-w-xl text-lg text-muted-foreground">
+            Computer Science Engineering Student — learning, building projects, and exploring
+            technology, one commit at a time.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href="#projects"
+              className="group inline-flex items-center gap-2 rounded-full bg-gradient-hero px-6 py-3 text-sm font-semibold text-primary-foreground shadow-elegant transition-transform hover:scale-105"
+            >
+              View Projects
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-semibold text-foreground shadow-soft transition-all hover:border-primary hover:text-primary"
+            >
+              Contact Me
+            </a>
+          </div>
+          <div className="mt-10 flex items-center gap-6 text-sm text-muted-foreground">
+            <div className="flex items-center gap-2">
+              <Code2 className="h-4 w-4 text-primary" /> 11+ Skills
+            </div>
+            <div className="flex items-center gap-2">
+              <FolderGit2 className="h-4 w-4 text-primary" /> 4 Projects
+            </div>
+            <div className="flex items-center gap-2">
+              <GraduationCap className="h-4 w-4 text-primary" /> 3rd Year
+            </div>
+          </div>
+        </div>
+        <div className="relative mx-auto hidden lg:block">
+          <div className="animate-float relative h-80 w-80">
+            <div className="absolute inset-0 rounded-[2rem] bg-gradient-hero shadow-glow" />
+            <div className="absolute inset-1 rounded-[1.85rem] bg-card p-8">
+              <div className="flex h-full flex-col justify-between">
+                <div className="flex items-center justify-between">
+                  <div className="flex gap-1.5">
+                    <span className="h-3 w-3 rounded-full bg-destructive/60" />
+                    <span className="h-3 w-3 rounded-full bg-amber-400/70" />
+                    <span className="h-3 w-3 rounded-full bg-emerald-400/70" />
+                  </div>
+                  <span className="text-xs text-muted-foreground">bhumika.dev</span>
+                </div>
+                <pre className="font-mono text-xs leading-relaxed text-foreground/80">
+{`const me = {
+  name: "Bhumika",
+  role: "CSE Student",
+  year: 3,
+  stack: ["Python",
+    "Java", "SQL"],
+  learning: true,
+  coffee: ${"\u221E"}
+};`}
+                </pre>
+                <div className="flex items-center gap-2 text-xs text-primary">
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
+                  compiling ideas...
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+function Section({
+  id,
+  eyebrow,
+  title,
+  subtitle,
+  children,
+}: {
+  id: string;
+  eyebrow: string;
+  title: string;
+  subtitle?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section id={id} className="mx-auto max-w-6xl px-6 py-24">
+      <div className="mb-12 max-w-2xl">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+          {eyebrow}
+        </p>
+        <h2 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">{title}</h2>
+        {subtitle && <p className="mt-4 text-lg text-muted-foreground">{subtitle}</p>}
+      </div>
+      {children}
+    </section>
+  );
+}
+function About() {
+  return (
+    <Section id="about" eyebrow="About Me" title="A curious student, always building.">
+      <div className="grid gap-8 lg:grid-cols-3">
+        <div className="lg:col-span-2 rounded-3xl border border-border bg-card p-8 shadow-soft">
+          <p className="text-lg leading-relaxed text-foreground/85">
+            I am a Computer Science Engineering student with knowledge of{" "}
+            <span className="font-semibold text-primary">C, Java, Python, SQL, Data Structures, Algorithms, and Operating Systems</span>.
+            I enjoy learning new technologies, building projects, and continuously improving my
+            technical skills.
+          </p>
+          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
+            {[
+              { icon: Code2, label: "Clean Code" },
+              { icon: Sparkles, label: "Curious Mind" },
+              { icon: Coffee, label: "Consistent" },
+            ].map((it) => (
+              <div
+                key={it.label}
+                className="rounded-2xl border border-border/60 bg-background p-4 text-center"
+              >
+                <it.icon className="mx-auto mb-2 h-5 w-5 text-primary" />
+                <p className="text-sm font-medium">{it.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="rounded-3xl bg-gradient-hero p-8 text-primary-foreground shadow-elegant">
+          <p className="font-display text-3xl leading-tight">
+            "Every line of code is a step forward."
+          </p>
+          <div className="mt-8 space-y-3 text-sm opacity-90">
+            <div className="flex justify-between border-b border-white/20 pb-2">
+              <span>Focus</span>
+              <span className="font-semibold">Software Dev</span>
+            </div>
+            <div className="flex justify-between border-b border-white/20 pb-2">
+              <span>Learning</span>
+              <span className="font-semibold">Web + DSA</span>
+            </div>
+            <div className="flex justify-between">
+              <span>Status</span>
+              <span className="font-semibold">3rd Year CSE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Section>
+  );
+}
+function Skills() {
+  return (
+    <Section
+      id="skills"
+      eyebrow="Skills"
+      title="The toolkit I'm growing."
+      subtitle="Languages, systems, and tools I use to build and learn."
+    >
+      <img
+        data-lovable-blank-page-placeholder="REMOVE_THIS"
+        src="https://cdn.gpteng.co/blank-app-v1.svg"
+        alt="Your app will live here!"
+      />
+    </div>
+  );
+}
+      <div className="flex flex-wrap gap-3">
+        {skills.map((s, i) => (
+          <div
+            key={s.name}
+            style={{ animationDelay: `${i * 40}ms` }}
+            className="animate-fade-up group flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-medium shadow-soft transition-all hover:-translate-y-1 hover:border-primary hover:text-primary hover:shadow-elegant"
+          >
+            <span className="text-base">{s.icon}</span>
+            {s.name}
+          </div>
+        ))}
+      </div>
+    </Section>
+  );
+}
+function Projects() {
+  return (
+    <Section
+      id="projects"
+      eyebrow="Projects"
+      title="Things I've been building."
+      subtitle="A mix of learning experiments and real projects, with more on the way."
+    >
+      <div className="grid gap-6 md:grid-cols-2">
+        {projects.map((p) => (
+          <article
+            key={p.title}
+            className="card-hover group relative overflow-hidden rounded-3xl border border-border bg-card p-8 shadow-soft"
+          >
+            <div
+              className={`absolute -right-16 -top-16 h-48 w-48 rounded-full bg-gradient-to-br ${p.accent} blur-2xl transition-transform duration-500 group-hover:scale-125`}
+            />
+            <div className="relative">
+              <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-hero text-primary-foreground shadow-soft">
+                <FolderGit2 className="h-5 w-5" />
+              </div>
+              <h3 className="font-display text-2xl font-semibold">{p.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.description}</p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {p.tags.map((t) => (
+                  <span
+                    key={t}
+                    className="rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+              <div className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-primary opacity-0 transition-opacity group-hover:opacity-100">
+                View project <ExternalLink className="h-3.5 w-3.5" />
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </Section>
+  );
+}
+function Education() {
+  return (
+    <Section id="education" eyebrow="Education" title="Where I'm learning.">
+      <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-8 shadow-soft md:p-12">
+        <div className="pointer-events-none absolute right-0 top-0 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
+        <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-start gap-5">
+            <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-hero text-primary-foreground shadow-elegant">
+              <GraduationCap className="h-7 w-7" />
+            </div>
+            <div>
+              <p className="text-sm font-medium text-muted-foreground">Bachelor of Engineering</p>
+              <h3 className="mt-1 font-display text-3xl font-semibold">
+                Computer Science Engineering
+              </h3>
+              <p className="mt-2 text-muted-foreground">
+                Currently exploring core CS, systems, and full-stack development.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3 rounded-2xl border border-primary/20 bg-primary/5 px-5 py-4">
+            <div className="h-2 w-2 animate-pulse rounded-full bg-primary" />
+            <div>
+              <p className="text-xs uppercase tracking-wider text-muted-foreground">Current Year</p>
+              <p className="font-display text-2xl font-semibold text-primary">3rd Year</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Section>
+  );
+}
+function Contact() {
+  const items = [
+    { icon: Github, label: "GitHub", handle: "@bhumika", href: "https://github.com" },
+    { icon: Linkedin, label: "LinkedIn", handle: "in/bhumika", href: "https://linkedin.com" },
+    { icon: Mail, label: "Email", handle: "hello@bhumika.dev", href: "mailto:hello@bhumika.dev" },
+  ];
+  return (
+    <Section
+      id="contact"
+      eyebrow="Contact"
+      title="Let's build something together."
+      subtitle="Open to internships, collaborations, or a friendly hello."
+    >
+      <div className="grid gap-4 md:grid-cols-3">
+        {items.map((it) => (
+          <a
+            key={it.label}
+            href={it.href}
+            target="_blank"
+            rel="noreferrer"
+            className="card-hover group flex items-center gap-4 rounded-2xl border border-border bg-card p-6 shadow-soft"
+          >
+            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-secondary text-foreground transition-colors group-hover:bg-gradient-hero group-hover:text-primary-foreground">
+              <it.icon className="h-5 w-5" />
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="text-xs uppercase tracking-wider text-muted-foreground">{it.label}</p>
+              <p className="truncate font-medium">{it.handle}</p>
+            </div>
+            <ArrowRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary" />
+          </a>
+        ))}
+      </div>
+    </Section>
+  );
+}
+function Footer() {
+  return (
+    <footer className="border-t border-border">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 py-8 sm:flex-row">
+        <p className="text-sm text-muted-foreground">
+          © {new Date().getFullYear()} Bhumika. Built with curiosity.
+        </p>
+        <p className="text-sm text-muted-foreground">Designed &amp; coded with care.</p>
+      </div>
+    </footer>
+  );
+}
+Built Bhumika's portfolio with hero, about, skills, projects, education, and contact sections — light theme, gradient accents, animated blobs, and hover-lifted cards.
+
